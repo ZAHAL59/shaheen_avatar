@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shaheen Star Journey — Legend Photos</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════
+   ROOT TOKENS — DARK GAMIFIED
+═══════════════════════════════════════════════ */
+    :root {
+      --bg: #08090e;
+      --s1: #0f1118;
+      --s2: #161923;
+      --s3: #1e2230;
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(255, 255, 255, 0.12);
+      --text: #eef0f8;
+      --muted: #6b7199;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --coin: #f5c842;
+      --coin-dim: rgba(245, 200, 66, 0.12);
+      --green: #22c55e;
+      --red: #f43f5e;
+      --r: 18px;
+      --sh: 0 4px 24px rgba(0, 0, 0, 0.35);
+      --sh-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════════════════════════════
+   SCREEN 1 — THEME PICKER (keep light/fun)
+══════════════════════════════════════════ */
+    #themeScreen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 52px;
+      background: radial-gradient(ellipse 80% 60% at 20% 20%, rgba(108, 99, 255, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(245, 200, 66, 0.1) 0%, transparent 60%),
+        #0c0d14;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ts-badge {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      background: rgba(108, 99, 255, 0.12);
+      border: 1px solid rgba(108, 99, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 20px;
+      margin-bottom: 22px;
+    }
+
+    .ts-h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.12;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .ts-h1 em {
+      font-style: normal;
+      color: var(--coin);
+    }
+
+    .ts-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 440px;
+      line-height: 1.65;
+      margin-bottom: 44px;
+      font-weight: 500;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(162px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 870px;
+    }
+
+    .theme-card {
+      background: var(--s2);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 16px 20px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--sh);
+    }
+
+    .theme-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--border2);
+    }
+
+    .theme-card.sel {
+      border-color: var(--coin);
+      box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.25), var(--sh-lg);
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .tc-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--coin);
+      color: #000;
+      font-size: 12px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-card.sel .tc-check {
+      display: flex;
+    }
+
+    .tc-emoji {
+      font-size: 50px;
+      margin-bottom: 12px;
+      display: block;
+      line-height: 1;
+    }
+
+    .tc-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .theme-card.sel .tc-name {
+      color: var(--coin);
+    }
+
+    .tc-tag {
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .tc-prev {
+      font-size: 17px;
+      margin-top: 10px;
+      letter-spacing: 3px;
+      opacity: 0.6;
+    }
+
+    .start-btn {
+      margin-top: 38px;
+      padding: 17px 56px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: all 0.22s;
+      opacity: 0.28;
+      pointer-events: none;
+      box-shadow: 0 6px 28px rgba(108, 99, 255, 0.35);
+    }
+
+    .start-btn.ready {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .start-btn.ready:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 12px 36px rgba(108, 99, 255, 0.5);
+    }
+
+    /* ══════════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════════ */
+    #hub {
+      display: none;
+    }
+
+    .topbar {
+      background: var(--s1);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .tbar-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .tbar-logo span {
+      color: var(--accent);
+    }
+
+    .tbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .coin-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--coin-dim);
+      border: 1px solid rgba(245, 200, 66, 0.28);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--coin);
+    }
+
+    .theme-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .theme-chip:hover {
+      border-color: var(--border2);
+      color: var(--text);
+    }
+
+    /* ══════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════ */
+    .hub-wrap {
+      max-width: 1340px;
+      margin: auto;
+      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+    }
+
+    @media(max-width:900px) {
+      .hub-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ══════════════════════════════════════════
+   SIDEBAR — PROFILE
+══════════════════════════════════════════ */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .profile-card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: visible;
+      box-shadow: var(--sh);
+      position: sticky;
+      top: 76px;
+    }
+
+    /* BANNER */
+    .profile-banner {
+      height: 140px;
+      position: relative;
+      transition: background 0.5s;
+      overflow: visible;
+    }
+
+    .profile-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(15, 17, 24, 0.6) 100%);
+    }
+
+    .banner-cricket {
+      background: linear-gradient(135deg, #052e16, #166534, #4ade80);
+    }
+
+    .banner-football {
+      background: linear-gradient(135deg, #172554, #1d4ed8, #93c5fd);
+    }
+
+    .banner-space {
+      background: linear-gradient(135deg, #1e0a3c, #5b21b6, #c4b5fd);
+    }
+
+    .banner-tech {
+      background: linear-gradient(135deg, #082f49, #0369a1, #38bdf8);
+    }
+
+    .banner-bollywood {
+      background: linear-gradient(135deg, #4c0519, #be185d, #fb7185);
+    }
+
+    .banner-science {
+      background: linear-gradient(135deg, #431407, #c2410c, #fb923c);
+    }
+
+    /* Sparkle dots on banner */
+    .profile-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+      background-size: 40px 40px, 25px 25px;
+      background-position: 0 0, 12px 12px;
+      opacity: 0.25;
+    }
+
+    /* ── AVATAR CIRCLE (THE KEY PART) ── */
+    .av-circle-wrap {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -46px;
+      z-index: 10;
+    }
+
+    .av-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--s1);
+      border: 4px solid var(--s1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      /* emoji size inside */
+      line-height: 1;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Image inside avatar circle */
+    .av-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* Ring styles applied via JS to av-circle */
+    .ring-silver {
+      box-shadow: 0 0 0 3px #64748b, var(--sh);
+    }
+
+    .ring-gold {
+      box-shadow: 0 0 0 3px var(--coin), 0 0 20px rgba(245, 200, 66, 0.35), var(--sh);
+    }
+
+    .ring-emerald {
+      box-shadow: 0 0 0 3px #10b981, 0 0 20px rgba(16, 185, 129, 0.35), var(--sh);
+    }
+
+    .ring-diamond {
+      box-shadow: 0 0 0 3px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.4), var(--sh);
+    }
+
+    .ring-neon {
+      box-shadow: 0 0 0 3px #a855f7, 0 0 0 6px rgba(168, 85, 247, 0.25);
+      animation: neonPulse 1.6s infinite alternate;
+    }
+
+    .ring-crown {
+      box-shadow: 0 0 0 3px var(--coin), 0 0 24px rgba(245, 200, 66, 0.45), var(--sh);
+    }
+
+    .ring-crown::after {
+      content: '👑';
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+    }
+
+    @keyframes neonPulse {
+      from {
+        box-shadow: 0 0 0 3px #a855f7, 0 0 16px rgba(168, 85, 247, 0.4);
+      }
+
+      to {
+        box-shadow: 0 0 0 3px #e879f9, 0 0 32px rgba(232, 121, 249, 0.65);
+      }
+    }
+
+    /* profile body */
+    .pcard-body {
+      padding: 70px 22px 22px;
+      text-align: center;
+    }
+
+    .p-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 3px;
+    }
+
+    .p-lvl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fb923c;
+      margin-bottom: 16px;
+    }
+
+    .xp-wrap {
+      margin-bottom: 16px;
+    }
+
+    .xp-hdr {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .xp-track {
+      height: 8px;
+      background: var(--s3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .xp-fill {
+      height: 100%;
+      width: 85%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 999px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .sv {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .companion-box {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .comp-emoji {
+      font-size: 36px;
+    }
+
+    .comp-n {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .comp-r {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    /* sidebar quests */
+    .sq-card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--sh);
+    }
+
+    .sq-hdr {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .sq-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+
+    .sq-ico {
+      font-size: 22px;
+    }
+
+    .sq-nm {
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .sq-rw {
+      font-size: 0.71rem;
+      color: var(--coin);
+      font-weight: 700;
+    }
+
+    /* ══════════════════════════════════════════
+   RIGHT PANEL
+══════════════════════════════════════════ */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--sh);
+    }
+
+    .panel-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* ── MOTIVE BANNER ── */
+    .motive-strip {
+      border-radius: 22px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(108, 99, 255, 0.22), rgba(167, 139, 250, 0.1));
+      border: 1px solid rgba(108, 99, 255, 0.28);
+      box-shadow: 0 6px 28px rgba(108, 99, 255, 0.18);
+    }
+
+    .mt {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .ms {
+      font-size: 0.84rem;
+      color: rgba(238, 240, 248, 0.8);
+      font-weight: 500;
+      max-width: 360px;
+      line-height: 1.6;
+    }
+
+    .next-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 13px 18px;
+      min-width: 175px;
+    }
+
+    .nc-e {
+      font-size: 40px;
+    }
+
+    .nc-lbl {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nc-nm {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .nc-nd {
+      font-size: 0.75rem;
+      color: var(--coin);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* ── AVATAR LEGEND GRID (with images) ── */
+    .av-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 14px;
+    }
+
+    .av-card {
+      border-radius: 20px;
+      padding: 18px 12px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--s2);
+    }
+
+    .av-card img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 8px auto;
+      background: var(--s3);
+      border: 1px solid var(--border);
+    }
+
+    /* rarity backgrounds */
+    .rar-starter {
+      background: linear-gradient(160deg, #0f1118, #161a28);
+      border-color: rgba(100, 116, 139, 0.3);
+    }
+
+    .rar-rare {
+      background: linear-gradient(160deg, #052e16, #0d3320);
+      border-color: rgba(74, 222, 128, 0.25);
+    }
+
+    .rar-epic {
+      background: linear-gradient(160deg, #2e1065, #1e0950);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    .rar-legend {
+      background: linear-gradient(160deg, #451a03, #2d1200);
+      border-color: rgba(245, 200, 66, 0.3);
+    }
+
+    .rar-ultimate {
+      background: linear-gradient(160deg, #4c0519, #3a0312);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .av-card:not(.av-locked):hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: var(--sh-lg);
+    }
+
+    .av-card.av-equipped {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px var(--accent), 0 0 20px rgba(108, 99, 255, 0.3) !important;
+    }
+
+    /* locked */
+    .av-card.av-locked {
+      cursor: default;
+    }
+
+    .av-card.av-locked .av-emoji,
+    .av-card.av-locked img {
+      filter: grayscale(0.9) blur(1.5px);
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 9, 14, 0.78);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      backdrop-filter: blur(2px);
+    }
+
+    .lo-lock {
+      font-size: 22px;
+    }
+
+    .lo-lv {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--accent2);
+    }
+
+    .lo-hint {
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+      padding: 0 6px;
+      line-height: 1.4;
+    }
+
+    .av-emoji {
+      font-size: 44px;
+      margin-bottom: 10px;
+      display: block;
+      line-height: 1;
+    }
+
+    .av-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+
+    .av-fact {
+      font-size: 0.67rem;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .rar-tag {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rt-starter {
+      background: rgba(100, 116, 139, 0.2);
+      color: #94a3b8;
+    }
+
+    .rt-rare {
+      background: rgba(74, 222, 128, 0.12);
+      color: #4ade80;
+    }
+
+    .rt-epic {
+      background: rgba(167, 139, 250, 0.18);
+      color: #a78bfa;
+    }
+
+    .rt-legend {
+      background: rgba(245, 200, 66, 0.14);
+      color: var(--coin);
+    }
+
+    .rt-ultimate {
+      background: rgba(244, 63, 94, 0.15);
+      color: #f87171;
+    }
+
+    /* ── ROADMAP ── */
+    .roadmap-row {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      padding: 8px 0 14px;
+      position: relative;
+    }
+
+    .roadmap-row::before {
+      content: '';
+      position: absolute;
+      top: 38px;
+      left: 30px;
+      right: 30px;
+      height: 2px;
+      background: var(--s3);
+    }
+
+    .road-node {
+      min-width: 110px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      position: relative;
+    }
+
+    .road-dot {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--s2);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      z-index: 2;
+      transition: all 0.3s;
+      box-shadow: var(--sh);
+    }
+
+    .road-node.rn-done .road-dot {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .road-node.rn-current .road-dot {
+      border-color: var(--accent);
+      background: rgba(108, 99, 255, 0.15);
+      box-shadow: 0 0 0 5px rgba(108, 99, 255, 0.15), var(--sh-lg);
+      transform: scale(1.12);
+    }
+
+    .road-lv {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .road-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+
+    /* ── SHOP ── */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .shop-card {
+      background: var(--s2);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 12px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .shop-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border2);
+      box-shadow: var(--sh);
+    }
+
+    .shop-card.sc-eq {
+      border-color: var(--accent);
+      background: rgba(108, 99, 255, 0.08);
+    }
+
+    .shop-card.sc-own {
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .sc-ico {
+      font-size: 36px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .sc-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-bottom: 7px;
+    }
+
+    .sc-price {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--coin-dim);
+      color: var(--coin);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+
+    .sc-price.free {
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green);
+    }
+
+    .sc-btn {
+      display: block;
+      width: 100%;
+      padding: 7px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(108, 99, 255, 0.2);
+      color: var(--accent2);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.77rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .sc-btn:hover {
+      background: rgba(108, 99, 255, 0.35);
+    }
+
+    .sc-btn.eq-btn {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--green);
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--s2);
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--sh-lg);
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── UNLOCK POP ── */
+    #unlockPop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+    }
+
+    .up-box {
+      background: var(--s1);
+      border: 1px solid var(--border2);
+      border-radius: 28px;
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+      box-shadow: var(--sh-lg);
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .up-emoji {
+      font-size: 78px;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .up-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 900;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .up-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .up-close {
+      padding: 12px 36px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+      transition: all 0.2s;
+    }
+
+    .up-close:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════ THEME PICKER ═══════════════════ -->
+  <div id="themeScreen">
+    <div class="ts-badge">✦ Shaheen Star Journey ✦</div>
+    <h1 class="ts-h1">Which legend will<br>you <em>unlock?</em></h1>
+    <p class="ts-sub">Pick your world! Score higher in exams to unlock real superstars. Every mark brings you closer to
+      a legend. 🌟</p>
+
+    <div class="theme-grid">
+      <div class="theme-card" data-theme="cricket" onclick="pickTheme(this)">
+        <span class="tc-check">✓</span>
+        <span class="tc-emoji">🏏</span>
+        <div class="tc-name">Cricket</div>
+        <div class="tc-tag">Unlock Kohli, Dhoni, Sachin & more</div>
+        <div class="tc-prev">🧢 🏏 🌟 👑</div>
+      </div>
+      <div class="theme-card" data-theme="football" onclick="pickTheme(this)">
+        <span class="tc-check">✓</span>
+        <span class="tc-emoji">⚽</span>
+        <div class="tc-name">Football</div>
+        <div class="tc-tag">Unlock Mbappé, Messi, Ronaldo & more</div>
+        <div class="tc-prev">👟 ⚽ 🌟 🐐</div>
+      </div>
+      <div class="theme-card" data-theme="space" onclick="pickTheme(this)">
+        <span class="tc-check">✓</span>
+        <span class="tc-emoji">🚀</span>
+        <div class="tc-name">Space</div>
+        <div class="tc-tag">Unlock Kalpana Chawla, Einstein & more</div>
+        <div class="tc-prev">🔭 🚀 🌙 👑</div>
+      </div>
+      <div class="theme-card" data-theme="tech" onclick="pickTheme(this)">
+        <span class="tc-check">✓</span>
+        <span class="tc-emoji">💻</span>
+        <div class="tc-name">Technology</div>
+        <div class="tc-tag">Unlock Sundar Pichai, Elon Musk & more</div>
+        <div class="tc-prev">📱 💻 🤖 👑</div>
+      </div>
+      <div class="theme-card" data-theme="bollywood" onclick="pickTheme(this)">
+        <span class="tc-check">✓</span>
+        <span class="tc-emoji">🎬</span>
+        <div class="tc-name">Movies & Arts</div>
+        <div class="tc-tag">Unlock AR Rahman, Da Vinci & more</div>
+        <div class="tc-prev">🎭 🎬 🌟 👑</div>
+      </div>
+      <div class="theme-card" data-theme="science" onclick="pickTheme(this)">
+        <span class="tc-check">✓</span>
+        <span class="tc-emoji">🔬</span>
+        <div class="tc-name">Science</div>
+        <div class="tc-tag">Unlock CV Raman, Newton, Einstein & more</div>
+        <div class="tc-prev">🧪 💡 ⚗️ 👑</div>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn" onclick="launchHub()">🚀 Start My Journey!</button>
+  </div>
+
+  <!-- ═══════════════════ HUB ═══════════════════ -->
+  <div id="hub">
+
+    <div class="topbar">
+      <div class="tbar-logo">Shaheen <span>Stars</span> ✦</div>
+      <div class="tbar-right">
+        <div class="coin-pill">🪙 <span id="coinDisplay">1240</span></div>
+        <div class="theme-chip" onclick="resetToThemePick()">
+          <span id="tChipIcon">🏏</span>
+          <span id="tChipName">Cricket</span>
+          <span style="font-size:0.7rem;margin-left:2px">↺</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hub-wrap">
+
+      <!-- ─── SIDEBAR ─── -->
+      <div class="sidebar">
+
+        <div class="profile-card">
+          <!-- Banner -->
+          <div id="profileBanner" class="profile-banner banner-cricket">
+            <!-- Avatar circle sits here, absolutely positioned -->
+            <div class="av-circle-wrap">
+              <div id="avatarCircle" class="av-circle ring-gold">🧑‍🎓</div>
+            </div>
+          </div>
+
+          <div class="pcard-body">
+            <div class="p-name">Shaheen Student</div>
+            <div class="p-lvl" id="profileTitle">Level 15 · Rising Star</div>
+
+            <div class="streak-pill">🔥 7-Day Streak!</div>
+
+            <div class="xp-wrap">
+              <div class="xp-hdr"><span>1280 XP</span><span>1500 XP</span></div>
+              <div class="xp-track">
+                <div class="xp-fill"></div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="sv" id="sCoins">1240</div>
+                <div class="sl">🪙 Coins</div>
+              </div>
+              <div class="stat-box">
+                <div class="sv">15</div>
+                <div class="sl">⭐ Level</div>
+              </div>
+              <div class="stat-box">
+                <div class="sv">7</div>
+                <div class="sl">🔥 Streak</div>
+              </div>
+              <div class="stat-box">
+                <div class="sv">4</div>
+                <div class="sl">🏆 Badges</div>
+              </div>
+            </div>
+
+            <div class="companion-box">
+              <div class="comp-emoji" id="compEmoji">🦉</div>
+              <div>
+                <div class="comp-n" id="compName">Wisdom Owl</div>
+                <div class="comp-r">Study Buddy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- quick quests -->
+        <div class="sq-card">
+          <div class="sq-hdr">🎯 Today's Missions</div>
+          <div class="sq-item">
+            <div class="sq-ico">📝</div>
+            <div>
+              <div class="sq-nm">Score 90%+ on a Test</div>
+              <div class="sq-rw">+150 🪙 Coins</div>
+            </div>
+          </div>
+          <div class="sq-item">
+            <div class="sq-ico">📚</div>
+            <div>
+              <div class="sq-nm">Complete 5 Lessons</div>
+              <div class="sq-rw">+50 🪙 Coins</div>
+            </div>
+          </div>
+          <div class="sq-item">
+            <div class="sq-ico">⭐</div>
+            <div>
+              <div class="sq-nm">Get Full Marks!</div>
+              <div class="sq-rw">Mystery Box 🎁</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── RIGHT ─── -->
+      <div class="right-col">
+
+        <!-- motive strip -->
+        <div class="motive-strip" id="motiveStrip">
+          <div>
+            <div class="mt" id="motiveTitle">🏏 Unlock the next cricket legend!</div>
+            <div class="ms" id="motiveDesc">You're Level 15! Score high in your next exam to reach Level 22 and unlock
+              MS Dhoni — Captain Cool! 🏆</div>
+          </div>
+          <div class="next-card">
+            <div class="nc-e" id="ncEmoji">🧤</div>
+            <div>
+              <div class="nc-lbl">Next Unlock</div>
+              <div class="nc-nm" id="ncName">MS Dhoni</div>
+              <div class="nc-nd" id="ncNeed">Reach Level 22</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- avatar grid -->
+        <div class="panel">
+          <div class="panel-title" id="panelTitle">🏏 Cricket Legends</div>
+          <div class="panel-sub" id="panelSub">Unlock real cricket superstars by levelling up through your exam scores!
+          </div>
+          <div class="av-grid" id="legendGrid"></div>
+        </div>
+
+        <!-- roadmap -->
+        <div class="panel">
+          <div class="panel-title">📈 Your Star Roadmap</div>
+          <div class="panel-sub">Study hard to rise through the ranks — from curious student to all-time legend!</div>
+          <div class="roadmap-row" id="roadmapRow"></div>
+        </div>
+
+        <!-- shop -->
+        <div class="panel">
+          <div class="panel-title">🛍️ Avatar Cosmetics Shop</div>
+          <div class="panel-sub">Spend coins earned from exam performance to make your avatar look legendary!</div>
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- unlock popup -->
+  <div id="unlockPop" onclick="closePopup()">
+    <div class="up-box" onclick="event.stopPropagation()">
+      <span class="up-emoji" id="popEmoji">🏏</span>
+      <div class="up-title" id="popTitle">Unlocked!</div>
+      <div class="up-sub" id="popSub">Keep studying to unlock bigger legends!</div>
+      <button class="up-close" onclick="closePopup()">Awesome! 🎉</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    /* ══════════════════════════════════════════
+       DATA — with optional IMG paths for real photos
+    ══════════════════════════════════════════ */
+    const THEMES = {
+      cricket: {
+        name: 'Cricket', icon: '🏏', banner: 'banner-cricket',
+        title: '🏏 Cricket Legends',
+        sub: 'Unlock real cricket superstars by levelling up through your exam scores. Every mark gets you closer to a legend! 🌟',
+        motive: '🏏 Keep scoring — unlock the next legend!',
+        motiveDesc: "You're Level 15! Score high in your next exam to reach Level 22 and unlock MS Dhoni — Captain Cool! 🏆",
+        avatars: [
+          { id: 'av-rookie', e: '🧢', name: 'Street Cricketer', fact: 'Every legend started on a gully pitch!', tier: 'starter', req: 1, img: 'rezin.jpeg' },
+          { id: 'av-kohli', e: '🏏', name: 'Virat Kohli', fact: 'Run machine of India 🇮🇳 — chase king!', tier: 'rare', req: 15, img: 'kohli.png' },
+          { id: 'av-dhoni', e: '🧤', name: 'MS Dhoni', fact: 'Captain Cool — 2× World Cup winner 🏆', tier: 'epic', req: 22, img: 'images/dhoni.png' },
+          { id: 'av-rohit', e: '🎯', name: 'Rohit Sharma', fact: 'Triple ODI century — Hitman!', tier: 'epic', req: 25, img: 'images/rohit.png' },
+          { id: 'av-bumrah', e: '⚡', name: 'Jasprit Bumrah', fact: "World's best fast bowler ⚡", tier: 'rare', req: 18, img: 'images/bumrah.png' },
+          { id: 'av-sachin', e: '🌟', name: 'Sachin Tendulkar', fact: 'God of Cricket — 100 international tons!', tier: 'legend', req: 30, img: 'images/sachin.png' },
+          { id: 'av-bradman', e: '👑', name: 'Don Bradman', fact: '99.94 average — Greatest Batsman Ever!', tier: 'ultimate', req: 45, img: 'images/bradman.png' },
+        ],
+        roadmap: [
+          { lv: 1, icon: '🧢', name: 'Gully Kid' },
+          { lv: 15, icon: '🏏', name: 'Rising Star', current: true },
+          { lv: 22, icon: '🧤', name: 'Club Pro' },
+          { lv: 35, icon: '🌟', name: 'Test Star' },
+          { lv: 50, icon: '👑', name: 'All-Time Legend' },
+        ],
+        next: { e: '🧤', name: 'MS Dhoni', need: 'Reach Level 22' },
+      },
+      football: {
+        name: 'Football', icon: '⚽', banner: 'banner-football',
+        title: '⚽ Football Superstars',
+        sub: 'Ace your exams to unlock the biggest football legends of all time. Study = Goals! ⚽',
+        motive: '⚽ The next superstar is waiting!',
+        motiveDesc: "You're Level 15! Score high to reach Level 22 and unlock Neymar Jr. — Brazil's skill king! 🇧🇷",
+        avatars: [
+          { id: 'av-fkick', e: '👟', name: 'Gully Footballer', fact: 'Every superstar started on a dusty pitch!', tier: 'starter', req: 1, img: 'zahal.jpeg' },
+          { id: 'av-mbappe', e: '💨', name: 'Kylian Mbappé', fact: "World's fastest footballer ⚡ — France 🇫🇷", tier: 'rare', req: 15, img: 'https://randomuser.me/api/portraits/men/9.jpg' },
+          { id: 'av-neymar', e: '🎩', name: 'Neymar Jr.', fact: 'Brazil magic — skill & flair king 🇧🇷', tier: 'epic', req: 22, img: 'https://randomuser.me/api/portraits/men/10.jpg' },
+          { id: 'av-haaland', e: '⚡', name: 'Erling Haaland', fact: 'Goal machine — unstoppable striker!', tier: 'epic', req: 25, img: 'https://randomuser.me/api/portraits/men/11.jpg' },
+          { id: 'av-ronaldo', e: '🌟', name: 'Cristiano Ronaldo', fact: '800+ career goals — CR7 legend!', tier: 'legend', req: 30, img: 'https://randomuser.me/api/portraits/men/12.jpg' },
+          { id: 'av-messi', e: '🐐', name: 'Lionel Messi', fact: 'GOAT — World Cup & 8 Ballon d\'Or!', tier: 'legend', req: 35, img: 'https://randomuser.me/api/portraits/men/13.jpg' },
+          { id: 'av-pele', e: '👑', name: 'Pelé', fact: '3× World Cup — The Football God', tier: 'ultimate', req: 45, img: 'https://randomuser.me/api/portraits/men/14.jpg' },
+        ],
+        roadmap: [
+          { lv: 1, icon: '👟', name: 'Street Kid' },
+          { lv: 15, icon: '⚽', name: 'Rising Star', current: true },
+          { lv: 22, icon: '🌟', name: 'Club Star' },
+          { lv: 35, icon: '🏆', name: 'World Class' },
+          { lv: 50, icon: '👑', name: 'Football God' },
+        ],
+        next: { e: '🎩', name: 'Neymar Jr.', need: 'Reach Level 22' },
+      },
+      space: {
+        name: 'Space', icon: '🚀', banner: 'banner-space',
+        title: '🚀 Space Explorers',
+        sub: "Explore the universe! Study hard to unlock the greatest astronauts and space heroes of all time. 🌌",
+        motive: '🌌 The stars are waiting for you!',
+        motiveDesc: "Level 15 — you're in orbit! Score high to reach Level 18 and unlock Rakesh Sharma — India's first astronaut!",
+        avatars: [
+          { id: 'av-dreamer', e: '🔭', name: 'Stargazer', fact: 'Every astronaut started as a dreamer!', tier: 'starter', req: 1, img: 'amen.jpeg' },
+          { id: 'av-kalpana', e: '🚀', name: 'Kalpana Chawla', fact: "India's 1st woman in space 🇮🇳", tier: 'rare', req: 15, img: 'https://randomuser.me/api/portraits/women/2.jpg' },
+          { id: 'av-rakesh', e: '🛸', name: 'Rakesh Sharma', fact: "India's 1st astronaut — 1984!", tier: 'rare', req: 18, img: 'https://randomuser.me/api/portraits/men/15.jpg' },
+          { id: 'av-armstrong', e: '🌙', name: 'Neil Armstrong', fact: 'First human on the Moon! 1969 👣', tier: 'epic', req: 25, img: 'https://randomuser.me/api/portraits/men/16.jpg' },
+          { id: 'av-sunita', e: '⭐', name: 'Sunita Williams', fact: '168 days in space — world record!', tier: 'epic', req: 28, img: 'https://randomuser.me/api/portraits/women/3.jpg' },
+          { id: 'av-einstein', e: '💡', name: 'Albert Einstein', fact: 'E=mc² — changed physics forever', tier: 'legend', req: 35, img: 'https://randomuser.me/api/portraits/men/17.jpg' },
+          { id: 'av-hawking', e: '👑', name: 'Stephen Hawking', fact: 'Black holes & the Big Bang — genius!', tier: 'ultimate', req: 45, img: 'https://randomuser.me/api/portraits/men/18.jpg' },
+        ],
+        roadmap: [
+          { lv: 1, icon: '🔭', name: 'Stargazer' },
+          { lv: 15, icon: '🚀', name: 'Cadet', current: true },
+          { lv: 22, icon: '🌙', name: 'Astronaut' },
+          { lv: 35, icon: '💡', name: 'Scientist' },
+          { lv: 50, icon: '👑', name: 'Legend' },
+        ],
+        next: { e: '🛸', name: 'Rakesh Sharma', need: 'Reach Level 18' },
+      },
+      tech: {
+        name: 'Technology', icon: '💻', banner: 'banner-tech',
+        title: '💻 Tech Visionaries',
+        sub: "Become a tech superstar! Study hard to unlock the greatest minds who changed the world. 🤖",
+        motive: '💻 Unlock a tech legend!',
+        motiveDesc: "Level 15! Score 90%+ in Maths to reach Level 22 and unlock Sundar Pichai — CEO of Google!",
+        avatars: [
+          { id: 'av-coder', e: '📱', name: 'Young Coder', fact: 'Every Bill Gates started right here!', tier: 'starter', req: 1, img: 'https://randomuser.me/api/portraits/men/19.jpg' },
+          { id: 'av-sabeer', e: '📧', name: 'Sabeer Bhatia', fact: 'Indian genius who invented Hotmail 🇮🇳', tier: 'rare', req: 15, img: 'https://randomuser.me/api/portraits/men/20.jpg' },
+          { id: 'av-sundar', e: '🌐', name: 'Sundar Pichai', fact: 'CEO of Google — from Chennai, India! 🇮🇳', tier: 'epic', req: 22, img: 'https://randomuser.me/api/portraits/men/21.jpg' },
+          { id: 'av-satya', e: '☁️', name: 'Satya Nadella', fact: 'CEO of Microsoft — from Hyderabad! 🇮🇳', tier: 'epic', req: 28, img: 'https://randomuser.me/api/portraits/men/22.jpg' },
+          { id: 'av-gates', e: '💡', name: 'Bill Gates', fact: 'Founded Microsoft — changed computing!', tier: 'legend', req: 30, img: 'https://randomuser.me/api/portraits/men/23.jpg' },
+          { id: 'av-elon', e: '🤖', name: 'Elon Musk', fact: 'Tesla + SpaceX + X — ultimate dreamer', tier: 'legend', req: 35, img: 'https://randomuser.me/api/portraits/men/24.jpg' },
+          { id: 'av-turing', e: '👑', name: 'Alan Turing', fact: 'Father of computers & AI — true hero', tier: 'ultimate', req: 45, img: 'https://randomuser.me/api/portraits/men/25.jpg' },
+        ],
+        roadmap: [
+          { lv: 1, icon: '📱', name: 'Young Coder' },
+          { lv: 15, icon: '💻', name: 'Student', current: true },
+          { lv: 22, icon: '🌐', name: 'Developer' },
+          { lv: 35, icon: '💡', name: 'Innovator' },
+          { lv: 50, icon: '👑', name: 'Visionary' },
+        ],
+        next: { e: '🌐', name: 'Sundar Pichai', need: 'Reach Level 22' },
+      },
+      bollywood: {
+        name: 'Movies & Arts', icon: '🎬', banner: 'banner-bollywood',
+        title: '🎬 Movie & Art Legends',
+        sub: "Lights, camera, action! Earn exam coins to unlock the greatest artists and stars! 🌟",
+        motive: '🎬 Lights, camera, study!',
+        motiveDesc: "Level 15! Hit Level 22 to unlock Shah Rukh Khan — King of Bollywood!",
+        avatars: [
+          { id: 'av-extra', e: '🎭', name: 'Drama Club Kid', fact: 'Every star started on a small stage!', tier: 'starter', req: 1, img: 'https://randomuser.me/api/portraits/men/26.jpg' },
+          { id: 'av-ar', e: '🎵', name: 'A.R. Rahman', fact: 'Oscar winner — Music Maestro of India 🎶', tier: 'rare', req: 15, img: 'https://randomuser.me/api/portraits/men/27.jpg' },
+          { id: 'av-srk', e: '🌟', name: 'Shah Rukh Khan', fact: "King Khan — world's biggest fanbase!", tier: 'epic', req: 22, img: 'https://randomuser.me/api/portraits/men/28.jpg' },
+          { id: 'av-apj', e: '🚀', name: 'APJ Abdul Kalam', fact: "Missile Man + People's President 🇮🇳", tier: 'legend', req: 28, img: 'https://randomuser.me/api/portraits/men/29.jpg' },
+          { id: 'av-ray', e: '🎬', name: 'Satyajit Ray', fact: "Oscar for Lifetime — India's greatest director", tier: 'epic', req: 25, img: 'https://randomuser.me/api/portraits/men/30.jpg' },
+          { id: 'av-picasso', e: '🎨', name: 'Pablo Picasso', fact: 'Most famous artist who ever lived', tier: 'legend', req: 35, img: 'https://randomuser.me/api/portraits/men/31.jpg' },
+          { id: 'av-davinci', e: '👑', name: 'Leonardo da Vinci', fact: 'Painter + Scientist + Inventor — true genius!', tier: 'ultimate', req: 45, img: 'https://randomuser.me/api/portraits/men/32.jpg' },
+        ],
+        roadmap: [
+          { lv: 1, icon: '🎭', name: 'Drama Club' },
+          { lv: 15, icon: '🎬', name: 'Rising Star', current: true },
+          { lv: 22, icon: '🌟', name: 'Star' },
+          { lv: 35, icon: '🎨', name: 'Artist' },
+          { lv: 50, icon: '👑', name: 'Legend' },
+        ],
+        next: { e: '🌟', name: 'Shah Rukh Khan', need: 'Reach Level 22' },
+      },
+      science: {
+        name: 'Science', icon: '🔬', banner: 'banner-science',
+        title: '🔬 Science Champions',
+        sub: "Discover the greatest scientists ever! Study hard to unlock the minds that changed our world. 🧬",
+        motive: '🔬 Unlock a genius scientist!',
+        motiveDesc: "Level 15! Score high to reach Level 18 and unlock Aryabhata — the man who invented ZERO!",
+        avatars: [
+          { id: 'av-curious', e: '🧪', name: 'Curious Student', fact: 'Every scientist started by asking WHY?', tier: 'starter', req: 1, img: 'https://randomuser.me/api/portraits/men/33.jpg' },
+          { id: 'av-raman', e: '💡', name: 'C.V. Raman', fact: "India's 1st science Nobel Prize 🇮🇳", tier: 'rare', req: 15, img: 'https://randomuser.me/api/portraits/men/34.jpg' },
+          { id: 'av-arya', e: '🔢', name: 'Aryabhata', fact: 'Invented ZERO — changed the whole world!', tier: 'rare', req: 18, img: 'https://randomuser.me/api/portraits/men/35.jpg' },
+          { id: 'av-kalam', e: '🚀', name: 'APJ Abdul Kalam', fact: 'Missile Man + President of India 🇮🇳', tier: 'epic', req: 22, img: 'https://randomuser.me/api/portraits/men/36.jpg' },
+          { id: 'av-curie', e: '⚗️', name: 'Marie Curie', fact: 'First woman to win TWO Nobel Prizes!', tier: 'legend', req: 32, img: 'https://randomuser.me/api/portraits/women/4.jpg' },
+          { id: 'av-newton', e: '🍎', name: 'Isaac Newton', fact: 'Laws of Motion + Gravity — pure genius!', tier: 'legend', req: 35, img: 'https://randomuser.me/api/portraits/men/37.jpg' },
+          { id: 'av-einstein2', e: '👑', name: 'Albert Einstein', fact: 'E=mc² — greatest scientist ever!', tier: 'ultimate', req: 45, img: 'https://randomuser.me/api/portraits/men/38.jpg' },
+        ],
+        roadmap: [
+          { lv: 1, icon: '🧪', name: 'Curious Kid' },
+          { lv: 15, icon: '🔬', name: 'Student', current: true },
+          { lv: 22, icon: '💡', name: 'Researcher' },
+          { lv: 35, icon: '⚗️', name: 'Scientist' },
+          { lv: 50, icon: '👑', name: 'Nobel Mind' },
+        ],
+        next: { e: '🔢', name: 'Aryabhata', need: 'Reach Level 18' },
+      },
+    };
+
+    const SHOP_DATA = [
+      { id: 'frame-silver', type: 'frame', emoji: '🥈', name: 'Silver Frame', price: 0, ring: 'ring-silver', free: true },
+      { id: 'frame-emerald', type: 'frame', emoji: '💚', name: 'Emerald Frame', price: 300, ring: 'ring-emerald' },
+      { id: 'frame-diamond', type: 'frame', emoji: '💎', name: 'Diamond Frame', price: 600, ring: 'ring-diamond' },
+      { id: 'frame-neon', type: 'frame', emoji: '🔮', name: 'Magic Frame', price: 900, ring: 'ring-neon' },
+      { id: 'frame-crown', type: 'frame', emoji: '👑', name: 'Crown Frame', price: 1500, ring: 'ring-crown' },
+      { id: 'pet-tiger', type: 'pet', emoji: '🐯', name: 'Tiger Buddy', price: 500 },
+      { id: 'pet-dragon', type: 'pet', emoji: '🐉', name: 'Dragon Pal', price: 800 },
+      { id: 'pet-rocket', type: 'pet', emoji: '🚀', name: 'Rocket Pet', price: 600 },
+    ];
+
+    /* ══════════════════════════════════════════
+       STATE
+    ══════════════════════════════════════════ */
+    let coins = 1240;
+    let level = 15;
+    let activeTheme = null;
+    let equippedAvId = null;
+    let equippedRing = 'ring-gold';
+    let owned = { frames: ['frame-gold', 'frame-silver'], pets: ['🦉'] };
+
+    /* ══════════════════════════════════════════
+       THEME PICKER
+    ══════════════════════════════════════════ */
+    function pickTheme(card) {
+      document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('sel'));
+      card.classList.add('sel');
+      activeTheme = card.dataset.theme;
+      document.getElementById('startBtn').classList.add('ready');
+    }
+
+    function launchHub() {
+      if (!activeTheme) return;
+      document.getElementById('themeScreen').style.display = 'none';
+      document.getElementById('hub').style.display = 'block';
+      applyTheme(activeTheme);
+      renderShop();
+      syncCoins();
+    }
+
+    function resetToThemePick() {
+      document.getElementById('hub').style.display = 'none';
+      document.getElementById('themeScreen').style.display = 'flex';
+      document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('sel'));
+      document.getElementById('startBtn').classList.remove('ready');
+      equippedAvId = null;
+    }
+
+    /* ══════════════════════════════════════════
+       APPLY THEME
+    ══════════════════════════════════════════ */
+    function applyTheme(key) {
+      const t = THEMES[key];
+      activeTheme = key;
+      document.getElementById('profileBanner').className = 'profile-banner ' + t.banner;
+      document.getElementById('tChipIcon').textContent = t.icon;
+      document.getElementById('tChipName').textContent = t.name;
+      document.getElementById('panelTitle').textContent = t.title;
+      document.getElementById('panelSub').textContent = t.sub;
+      document.getElementById('motiveTitle').textContent = t.motive;
+      document.getElementById('motiveDesc').textContent = t.motiveDesc;
+      document.getElementById('ncEmoji').textContent = t.next.e;
+      document.getElementById('ncName').textContent = t.next.name;
+      document.getElementById('ncNeed').textContent = t.next.need;
+      equippedAvId = null;
+      // reset avatar circle to default student emoji (or image)
+      const circle = document.getElementById('avatarCircle');
+      circle.innerHTML = '';  // clear children
+      circle.textContent = '🧑‍🎓';
+      circle.className = 'av-circle ' + equippedRing;
+      renderAvatarGrid(t);
+      renderRoadmap(t);
+    }
+
+    /* ══════════════════════════════════════════
+       AVATAR GRID (with image support)
+    ══════════════════════════════════════════ */
+    const RAR_BG = { starter: 'rar-starter', rare: 'rar-rare', epic: 'rar-epic', legend: 'rar-legend', ultimate: 'rar-ultimate' };
+    const RAR_TAG = { starter: 'rt-starter', rare: 'rt-rare', epic: 'rt-epic', legend: 'rt-legend', ultimate: 'rt-ultimate' };
+    const RAR_LBL = { starter: 'Starter ⭐', rare: 'Rare 💚', epic: 'Epic 💜', legend: 'Legend ✨', ultimate: 'ULTIMATE 🔥' };
+
+    function renderAvatarGrid(t) {
+      const grid = document.getElementById('legendGrid');
+      grid.innerHTML = '';
+
+      t.avatars.forEach(av => {
+        const locked = level < av.req;
+        const equipped = equippedAvId === av.id;
+        const hasImage = av.img && av.img.trim() !== '';
+
+        const card = document.createElement('div');
+        card.id = av.id;
+        card.className = [
+          'av-card',
+          RAR_BG[av.tier] || 'rar-starter',
+          locked ? 'av-locked' : '',
+          equipped ? 'av-equipped' : '',
+        ].filter(Boolean).join(' ');
+
+        // visual element: image or emoji
+        let avatarVisual = '';
+        if (hasImage && !locked) {
+          avatarVisual = `<img src="${av.img}" alt="${av.name}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'av-emoji\\'>${av.e}</span>';">`;
+        } else {
+          avatarVisual = `<span class="av-emoji">${av.e}</span>`;
+        }
+
+        card.innerHTML = `
+          <div style="text-align: center;">${avatarVisual}</div>
+          <div class="av-name">${av.name}</div>
+          <div class="av-fact">${av.fact}</div>
+          <span class="rar-tag ${RAR_TAG[av.tier]}">${RAR_LBL[av.tier]}</span>
+          ${locked ? `<div class="lock-overlay">
+            <span class="lo-lock">🔒</span>
+            <span class="lo-lv">Reach Level ${av.req}</span>
+            <span class="lo-hint">Score higher to unlock ${av.name}!</span>
+          </div>` : ''}
+        `;
+
+        if (!locked) {
+          card.addEventListener('click', () => equipAvatar(av));
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    /* ══════════════════════════════════════════
+       EQUIP AVATAR (supports image)
+    ══════════════════════════════════════════ */
+    function equipAvatar(avatarObj) {
+      // remove equipped class from previous
+      if (equippedAvId) {
+        const prev = document.getElementById(equippedAvId);
+        if (prev) prev.classList.remove('av-equipped');
+      }
+
+      const circle = document.getElementById('avatarCircle');
+      circle.innerHTML = '';   // clear previous content (emoji or img)
+
+      if (avatarObj.img && avatarObj.img.trim() !== '') {
+        const img = document.createElement('img');
+        img.src = avatarObj.img;
+        img.alt = avatarObj.name;
+        img.onerror = () => {
+          // fallback to emoji if image fails to load
+          circle.innerHTML = '';
+          circle.textContent = avatarObj.e;
+          circle.className = 'av-circle ' + equippedRing;
+        };
+        circle.appendChild(img);
+      } else {
+        circle.textContent = avatarObj.e;
+      }
+
+      // reapply ring class
+      circle.className = 'av-circle ' + equippedRing;
+
+      // mark card as equipped
+      const card = document.getElementById(avatarObj.id);
+      if (card) card.classList.add('av-equipped');
+      equippedAvId = avatarObj.id;
+
+      toast(`✅ ${avatarObj.name} equipped as your avatar!`);
+    }
+
+    /* ══════════════════════════════════════════
+       ROADMAP
+    ══════════════════════════════════════════ */
+    function renderRoadmap(t) {
+      const row = document.getElementById('roadmapRow');
+      row.innerHTML = '';
+      t.roadmap.forEach(node => {
+        const done = !node.current && level >= node.lv;
+        const div = document.createElement('div');
+        div.className = 'road-node' + (node.current ? ' rn-current' : done ? ' rn-done' : '');
+        div.innerHTML = `
+      <div class="road-dot">${node.current ? '📍' : done ? '✅' : node.icon}</div>
+      <div class="road-lv">Lv. ${node.lv}</div>
+      <div class="road-name">${node.name}</div>
+    `;
+        row.appendChild(div);
+      });
+    }
+
+    /* ══════════════════════════════════════════
+       SHOP
+    ══════════════════════════════════════════ */
+    function renderShop() {
+      const grid = document.getElementById('shopGrid');
+      grid.innerHTML = '';
+      SHOP_DATA.forEach(item => {
+        const isOwned = owned.frames.includes(item.id) || owned.pets.includes(item.emoji);
+        const isEq = item.type === 'frame' && equippedRing === item.ring;
+
+        const card = document.createElement('div');
+        card.id = 'shop-' + item.id;
+        card.className = 'shop-card' + (isEq ? ' sc-eq' : isOwned ? ' sc-own' : '');
+
+        const priceHtml = item.free
+          ? `<span class="sc-price free">FREE ✓</span>`
+          : `<span class="sc-price">🪙 ${item.price}</span>`;
+
+        const btnTxt = isEq ? 'Equipped ✓' : isOwned ? 'Equip' : 'Unlock';
+        const btnCls = isEq ? 'sc-btn eq-btn' : 'sc-btn';
+
+        card.innerHTML = `
+      <span class="sc-ico">${item.emoji}</span>
+      <div class="sc-name">${item.name}</div>
+      ${priceHtml}
+      <button class="${btnCls}" onclick="handleShop('${item.id}')">${btnTxt}</button>
+    `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleShop(itemId) {
+      const item = SHOP_DATA.find(i => i.id === itemId);
+      if (!item) return;
+      const isOwned = owned.frames.includes(item.id) || owned.pets.includes(item.emoji);
+
+      if (!isOwned) {
+        if (coins < item.price) { toast('❌ Not enough coins! Ace exams to earn more 💪'); return; }
+        coins -= item.price;
+        if (item.type === 'frame') owned.frames.push(item.id);
+        else owned.pets.push(item.emoji);
+        syncCoins();
+        showPopup(item.emoji, item.name + ' Unlocked! 🎉', `You spent ${item.price} coins. Looking legendary!`);
+      }
+
+      if (item.type === 'frame' && item.ring) {
+        equippedRing = item.ring;
+        const circle = document.getElementById('avatarCircle');
+        // preserve current content (image or emoji) but update ring class
+        const currentContent = circle.innerHTML;
+        circle.className = 'av-circle ' + item.ring;
+        // reattach content if it was removed? no, ring is just class, content stays.
+        toast('✨ Frame equipped!');
+      } else if (item.type === 'pet') {
+        document.getElementById('compEmoji').textContent = item.emoji;
+        document.getElementById('compName').textContent = item.name;
+        toast('🐾 New study buddy equipped!');
+      }
+      renderShop();
+    }
+
+    /* ══════════════════════════════════════════
+       UTILS
+    ══════════════════════════════════════════ */
+    function syncCoins() {
+      document.getElementById('coinDisplay').textContent = coins.toLocaleString();
+      document.getElementById('sCoins').textContent = coins.toLocaleString();
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function showPopup(emoji, title, sub) {
+      document.getElementById('popEmoji').textContent = emoji;
+      document.getElementById('popTitle').textContent = title;
+      document.getElementById('popSub').textContent = sub;
+      document.getElementById('unlockPop').style.display = 'flex';
+    }
+
+    function closePopup() {
+      document.getElementById('unlockPop').style.display = 'none';
+    }
+  </script>
+</body>
+
+</html>
