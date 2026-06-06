@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Shaheen Star Journey — Legend Photos</title>
+  <title>Shaheen Star Journey — Leaderboard</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet">
@@ -51,7 +51,7 @@
     }
 
     /* ══════════════════════════════════════════
-   SCREEN 1 — THEME PICKER (keep light/fun)
+   SCREEN 1 — THEME PICKER
 ══════════════════════════════════════════ */
     #themeScreen {
       min-height: 100vh;
@@ -326,7 +326,6 @@
       top: 76px;
     }
 
-    /* BANNER */
     .profile-banner {
       height: 140px;
       position: relative;
@@ -365,7 +364,6 @@
       background: linear-gradient(135deg, #431407, #c2410c, #fb923c);
     }
 
-    /* Sparkle dots on banner */
     .profile-banner::before {
       content: '';
       position: absolute;
@@ -378,7 +376,6 @@
       opacity: 0.25;
     }
 
-    /* ── AVATAR CIRCLE (THE KEY PART) ── */
     .av-circle-wrap {
       position: absolute;
       left: 50%;
@@ -397,14 +394,12 @@
       align-items: center;
       justify-content: center;
       font-size: 50px;
-      /* emoji size inside */
       line-height: 1;
       transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
       overflow: hidden;
     }
 
-    /* Image inside avatar circle */
     .av-circle img {
       width: 100%;
       height: 100%;
@@ -412,7 +407,6 @@
       border-radius: 50%;
     }
 
-    /* Ring styles applied via JS to av-circle */
     .ring-silver {
       box-shadow: 0 0 0 3px #64748b, var(--sh);
     }
@@ -457,7 +451,6 @@
       }
     }
 
-    /* profile body */
     .pcard-body {
       padding: 70px 22px 22px;
       text-align: center;
@@ -571,7 +564,6 @@
       color: var(--muted);
     }
 
-    /* sidebar quests */
     .sq-card {
       background: var(--s1);
       border: 1px solid var(--border);
@@ -613,9 +605,6 @@
       font-weight: 700;
     }
 
-    /* ══════════════════════════════════════════
-   RIGHT PANEL
-══════════════════════════════════════════ */
     .right-col {
       display: flex;
       flex-direction: column;
@@ -645,7 +634,6 @@
       margin-bottom: 20px;
     }
 
-    /* ── MOTIVE BANNER ── */
     .motive-strip {
       border-radius: 22px;
       padding: 22px 26px;
@@ -710,7 +698,6 @@
       margin-top: 2px;
     }
 
-    /* ── AVATAR LEGEND GRID (with images) ── */
     .av-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
@@ -740,7 +727,6 @@
       border: 1px solid var(--border);
     }
 
-    /* rarity backgrounds */
     .rar-starter {
       background: linear-gradient(160deg, #0f1118, #161a28);
       border-color: rgba(100, 116, 139, 0.3);
@@ -776,7 +762,6 @@
       box-shadow: 0 0 0 2px var(--accent), 0 0 20px rgba(108, 99, 255, 0.3) !important;
     }
 
-    /* locked */
     .av-card.av-locked {
       cursor: default;
     }
@@ -875,7 +860,6 @@
       color: #f87171;
     }
 
-    /* ── ROADMAP ── */
     .roadmap-row {
       display: flex;
       gap: 0;
@@ -946,7 +930,6 @@
       line-height: 1.2;
     }
 
-    /* ── SHOP ── */
     .shop-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -1031,7 +1014,6 @@
       color: var(--green);
     }
 
-    /* ── TOAST ── */
     #toast {
       position: fixed;
       bottom: 28px;
@@ -1057,7 +1039,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ── UNLOCK POP ── */
     #unlockPop {
       position: fixed;
       inset: 0;
@@ -1130,6 +1111,63 @@
     .up-close:hover {
       transform: scale(1.05);
     }
+
+    /* NEW Leaderboard & certificate styles */
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+      padding: 8px 6px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leaderboard-table th {
+      color: var(--accent2);
+      font-weight: 700;
+    }
+
+    .rank-1 {
+      color: var(--coin);
+      font-weight: 800;
+    }
+
+    .rank-2,
+    .rank-3 {
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .cert-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-weight: 800;
+      color: white;
+      cursor: pointer;
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .badge-collector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .mini-badge {
+      background: var(--s2);
+      border-radius: 20px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 
@@ -1141,97 +1179,76 @@
     <h1 class="ts-h1">Which legend will<br>you <em>unlock?</em></h1>
     <p class="ts-sub">Pick your world! Score higher in exams to unlock real superstars. Every mark brings you closer to
       a legend. 🌟</p>
-
     <div class="theme-grid">
-      <div class="theme-card" data-theme="cricket" onclick="pickTheme(this)">
-        <span class="tc-check">✓</span>
-        <span class="tc-emoji">🏏</span>
+      <div class="theme-card" data-theme="cricket" onclick="pickTheme(this)"><span class="tc-check">✓</span><span
+          class="tc-emoji">🏏</span>
         <div class="tc-name">Cricket</div>
         <div class="tc-tag">Unlock Kohli, Dhoni, Sachin & more</div>
         <div class="tc-prev">🧢 🏏 🌟 👑</div>
       </div>
-      <div class="theme-card" data-theme="football" onclick="pickTheme(this)">
-        <span class="tc-check">✓</span>
-        <span class="tc-emoji">⚽</span>
+      <div class="theme-card" data-theme="football" onclick="pickTheme(this)"><span class="tc-check">✓</span><span
+          class="tc-emoji">⚽</span>
         <div class="tc-name">Football</div>
         <div class="tc-tag">Unlock Mbappé, Messi, Ronaldo & more</div>
         <div class="tc-prev">👟 ⚽ 🌟 🐐</div>
       </div>
-      <div class="theme-card" data-theme="space" onclick="pickTheme(this)">
-        <span class="tc-check">✓</span>
-        <span class="tc-emoji">🚀</span>
+      <div class="theme-card" data-theme="space" onclick="pickTheme(this)"><span class="tc-check">✓</span><span
+          class="tc-emoji">🚀</span>
         <div class="tc-name">Space</div>
         <div class="tc-tag">Unlock Kalpana Chawla, Einstein & more</div>
         <div class="tc-prev">🔭 🚀 🌙 👑</div>
       </div>
-      <div class="theme-card" data-theme="tech" onclick="pickTheme(this)">
-        <span class="tc-check">✓</span>
-        <span class="tc-emoji">💻</span>
+      <div class="theme-card" data-theme="tech" onclick="pickTheme(this)"><span class="tc-check">✓</span><span
+          class="tc-emoji">💻</span>
         <div class="tc-name">Technology</div>
         <div class="tc-tag">Unlock Sundar Pichai, Elon Musk & more</div>
         <div class="tc-prev">📱 💻 🤖 👑</div>
       </div>
-      <div class="theme-card" data-theme="bollywood" onclick="pickTheme(this)">
-        <span class="tc-check">✓</span>
-        <span class="tc-emoji">🎬</span>
+      <div class="theme-card" data-theme="bollywood" onclick="pickTheme(this)"><span class="tc-check">✓</span><span
+          class="tc-emoji">🎬</span>
         <div class="tc-name">Movies & Arts</div>
         <div class="tc-tag">Unlock AR Rahman, Da Vinci & more</div>
         <div class="tc-prev">🎭 🎬 🌟 👑</div>
       </div>
-      <div class="theme-card" data-theme="science" onclick="pickTheme(this)">
-        <span class="tc-check">✓</span>
-        <span class="tc-emoji">🔬</span>
+      <div class="theme-card" data-theme="science" onclick="pickTheme(this)"><span class="tc-check">✓</span><span
+          class="tc-emoji">🔬</span>
         <div class="tc-name">Science</div>
         <div class="tc-tag">Unlock CV Raman, Newton, Einstein & more</div>
         <div class="tc-prev">🧪 💡 ⚗️ 👑</div>
       </div>
     </div>
-
     <button class="start-btn" id="startBtn" onclick="launchHub()">🚀 Start My Journey!</button>
   </div>
 
   <!-- ═══════════════════ HUB ═══════════════════ -->
   <div id="hub">
-
     <div class="topbar">
       <div class="tbar-logo">Shaheen <span>Stars</span> ✦</div>
       <div class="tbar-right">
         <div class="coin-pill">🪙 <span id="coinDisplay">1240</span></div>
-        <div class="theme-chip" onclick="resetToThemePick()">
-          <span id="tChipIcon">🏏</span>
-          <span id="tChipName">Cricket</span>
-          <span style="font-size:0.7rem;margin-left:2px">↺</span>
-        </div>
+        <div class="theme-chip" onclick="resetToThemePick()"><span id="tChipIcon">🏏</span><span
+            id="tChipName">Cricket</span><span style="font-size:0.7rem;margin-left:2px">↺</span></div>
       </div>
     </div>
-
     <div class="hub-wrap">
-
-      <!-- ─── SIDEBAR ─── -->
+      <!-- SIDEBAR -->
       <div class="sidebar">
-
         <div class="profile-card">
-          <!-- Banner -->
           <div id="profileBanner" class="profile-banner banner-cricket">
-            <!-- Avatar circle sits here, absolutely positioned -->
             <div class="av-circle-wrap">
               <div id="avatarCircle" class="av-circle ring-gold">🧑‍🎓</div>
             </div>
           </div>
-
           <div class="pcard-body">
             <div class="p-name">Shaheen Student</div>
             <div class="p-lvl" id="profileTitle">Level 15 · Rising Star</div>
-
             <div class="streak-pill">🔥 7-Day Streak!</div>
-
             <div class="xp-wrap">
               <div class="xp-hdr"><span>1280 XP</span><span>1500 XP</span></div>
               <div class="xp-track">
                 <div class="xp-fill"></div>
               </div>
             </div>
-
             <div class="stats-grid">
               <div class="stat-box">
                 <div class="sv" id="sCoins">1240</div>
@@ -1250,7 +1267,6 @@
                 <div class="sl">🏆 Badges</div>
               </div>
             </div>
-
             <div class="companion-box">
               <div class="comp-emoji" id="compEmoji">🦉</div>
               <div>
@@ -1260,8 +1276,6 @@
             </div>
           </div>
         </div>
-
-        <!-- quick quests -->
         <div class="sq-card">
           <div class="sq-hdr">🎯 Today's Missions</div>
           <div class="sq-item">
@@ -1288,10 +1302,8 @@
         </div>
       </div>
 
-      <!-- ─── RIGHT ─── -->
+      <!-- RIGHT COLUMN -->
       <div class="right-col">
-
-        <!-- motive strip -->
         <div class="motive-strip" id="motiveStrip">
           <div>
             <div class="mt" id="motiveTitle">🏏 Unlock the next cricket legend!</div>
@@ -1308,7 +1320,7 @@
           </div>
         </div>
 
-        <!-- avatar grid -->
+        <!-- AVATAR GRID -->
         <div class="panel">
           <div class="panel-title" id="panelTitle">🏏 Cricket Legends</div>
           <div class="panel-sub" id="panelSub">Unlock real cricket superstars by levelling up through your exam scores!
@@ -1316,25 +1328,43 @@
           <div class="av-grid" id="legendGrid"></div>
         </div>
 
-        <!-- roadmap -->
+        <!-- NEW LEADERBOARD PANEL -->
+        <div class="panel">
+          <div class="panel-title">🏆 Class Leaderboard</div>
+          <div class="panel-sub">Top students – can you reach #1?</div>
+          <table class="leaderboard-table" id="leaderboardTable">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student</th>
+                <th>Level</th>
+                <th>Legends</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+          <button class="cert-btn" id="certificateBtn">🎓 Claim Real‑World Certificate</button>
+          <div id="badgeContainer" class="badge-collector"></div>
+        </div>
+
+        <!-- ROADMAP -->
         <div class="panel">
           <div class="panel-title">📈 Your Star Roadmap</div>
           <div class="panel-sub">Study hard to rise through the ranks — from curious student to all-time legend!</div>
           <div class="roadmap-row" id="roadmapRow"></div>
         </div>
 
-        <!-- shop -->
+        <!-- SHOP -->
         <div class="panel">
           <div class="panel-title">🛍️ Avatar Cosmetics Shop</div>
           <div class="panel-sub">Spend coins earned from exam performance to make your avatar look legendary!</div>
           <div class="shop-grid" id="shopGrid"></div>
         </div>
-
       </div>
     </div>
   </div>
 
-  <!-- unlock popup -->
+  <!-- UNLOCK POPUP -->
   <div id="unlockPop" onclick="closePopup()">
     <div class="up-box" onclick="event.stopPropagation()">
       <span class="up-emoji" id="popEmoji">🏏</span>
@@ -1343,13 +1373,12 @@
       <button class="up-close" onclick="closePopup()">Awesome! 🎉</button>
     </div>
   </div>
-
   <div id="toast"></div>
 
   <script>
-    /* ══════════════════════════════════════════
-       DATA — with optional IMG paths for real photos
-    ══════════════════════════════════════════ */
+    // ══════════════════════════════════════════
+    // DATA — exactly as you provided (with your local image paths)
+    // ══════════════════════════════════════════
     const THEMES = {
       cricket: {
         name: 'Cricket', icon: '🏏', banner: 'banner-cricket',
@@ -1508,19 +1537,95 @@
       { id: 'pet-rocket', type: 'pet', emoji: '🚀', name: 'Rocket Pet', price: 600 },
     ];
 
-    /* ══════════════════════════════════════════
-       STATE
-    ══════════════════════════════════════════ */
+    // ========== GLOBAL STATE ==========
     let coins = 1240;
     let level = 15;
     let activeTheme = null;
     let equippedAvId = null;
     let equippedRing = 'ring-gold';
     let owned = { frames: ['frame-gold', 'frame-silver'], pets: ['🦉'] };
+    let currentThemeAvatars = [];
 
-    /* ══════════════════════════════════════════
-       THEME PICKER
-    ══════════════════════════════════════════ */
+    // Leaderboard data (mock students)
+    let leaderboardData = [
+      { name: '⭐ Shaheen', level: 15, legends: 4 },
+      { name: '🚀 Zara', level: 22, legends: 6 },
+      { name: '⚡ Ayaan', level: 18, legends: 5 },
+      { name: '🎬 Mira', level: 12, legends: 3 },
+      { name: '🔬 Rohan', level: 9, legends: 2 }
+    ];
+    let completedBadges = [];
+
+    // ========== HELPER FUNCTIONS ==========
+    function syncCoins() {
+      document.getElementById('coinDisplay').textContent = coins.toLocaleString();
+      document.getElementById('sCoins').textContent = coins.toLocaleString();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function showPopup(emoji, title, sub) {
+      document.getElementById('popEmoji').textContent = emoji;
+      document.getElementById('popTitle').textContent = title;
+      document.getElementById('popSub').textContent = sub;
+      document.getElementById('unlockPop').style.display = 'flex';
+    }
+    function closePopup() { document.getElementById('unlockPop').style.display = 'none'; }
+
+    // ========== LEADERBOARD & CERTIFICATE ==========
+    function updateUnlockedAvatars(avatars) {
+      const unlocked = avatars.filter(av => level >= av.req).map(av => av.id);
+      const legendCount = avatars.filter(av => unlocked.includes(av.id) && (av.tier === 'legend' || av.tier === 'ultimate')).length;
+      renderLeaderboard(unlocked.length, legendCount);
+    }
+
+    function renderLeaderboard(unlockedCount = 0, legendCount = 0) {
+      const allStudents = [...leaderboardData];
+      const userExists = allStudents.some(s => s.name === '🧑‍🎓 You');
+      if (!userExists) allStudents.push({ name: '🧑‍🎓 You', level: level, legends: unlockedCount });
+      else {
+        const user = allStudents.find(s => s.name === '🧑‍🎓 You');
+        user.level = level;
+        user.legends = unlockedCount;
+      }
+      allStudents.sort((a, b) => b.level - a.level);
+      const tbody = document.getElementById('leaderboardBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      allStudents.slice(0, 5).forEach((s, idx) => {
+        const rankClass = idx === 0 ? 'rank-1' : (idx === 1 || idx === 2 ? 'rank-2' : '');
+        tbody.innerHTML += `<tr><td class="${rankClass}">#${idx + 1}</td><td>${s.name}</td><td>⭐ ${s.level}</td><td>${s.legends}</td></tr>`;
+      });
+      // Update badge collector
+      const badgeContainer = document.getElementById('badgeContainer');
+      if (badgeContainer) {
+        let badges = [...completedBadges];
+        if (legendCount > 0) badges.push(`🏆 ${legendCount} Legend${legendCount > 1 ? 's' : ''}`);
+        if (unlockedCount >= 5) badges.push('🎓 Star Collector');
+        badgeContainer.innerHTML = badges.map(b => `<span class="mini-badge">${b}</span>`).join('');
+      }
+    }
+
+    function generateCertificate() {
+      const unlockedCount = currentThemeAvatars.filter(av => level >= av.req).length;
+      if (unlockedCount >= 5) {
+        alert(`🏅 CERTIFICATE OF ACHIEVEMENT 🏅\n\nThis certifies that Shaheen Student has unlocked ${unlockedCount} legends and reached Level ${level} in Shaheen Star Journey.\n\nDate: ${new Date().toDateString()}\nTeacher/Guardian: _________________`);
+        toast("🎉 Certificate generated! Show your teacher for real-world recognition!");
+        if (!completedBadges.includes('🎓 Star Collector')) {
+          completedBadges.push('🎓 Star Collector');
+          renderLeaderboard(unlockedCount, currentThemeAvatars.filter(av => level >= av.req && (av.tier === 'legend' || av.tier === 'ultimate')).length);
+        }
+      } else {
+        toast("🔒 Unlock at least 5 legends to earn your certificate!");
+      }
+    }
+
+    // ========== ORIGINAL GAME FUNCTIONS (unchanged) ==========
     function pickTheme(card) {
       document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('sel'));
       card.classList.add('sel');
@@ -1545,9 +1650,6 @@
       equippedAvId = null;
     }
 
-    /* ══════════════════════════════════════════
-       APPLY THEME
-    ══════════════════════════════════════════ */
     function applyTheme(key) {
       const t = THEMES[key];
       activeTheme = key;
@@ -1562,18 +1664,16 @@
       document.getElementById('ncName').textContent = t.next.name;
       document.getElementById('ncNeed').textContent = t.next.need;
       equippedAvId = null;
-      // reset avatar circle to default student emoji (or image)
       const circle = document.getElementById('avatarCircle');
-      circle.innerHTML = '';  // clear children
+      circle.innerHTML = '';
       circle.textContent = '🧑‍🎓';
       circle.className = 'av-circle ' + equippedRing;
+      currentThemeAvatars = t.avatars;
       renderAvatarGrid(t);
       renderRoadmap(t);
+      updateUnlockedAvatars(t.avatars);
     }
 
-    /* ══════════════════════════════════════════
-       AVATAR GRID (with image support)
-    ══════════════════════════════════════════ */
     const RAR_BG = { starter: 'rar-starter', rare: 'rar-rare', epic: 'rar-epic', legend: 'rar-legend', ultimate: 'rar-ultimate' };
     const RAR_TAG = { starter: 'rt-starter', rare: 'rt-rare', epic: 'rt-epic', legend: 'rt-legend', ultimate: 'rt-ultimate' };
     const RAR_LBL = { starter: 'Starter ⭐', rare: 'Rare 💚', epic: 'Epic 💜', legend: 'Legend ✨', ultimate: 'ULTIMATE 🔥' };
@@ -1581,90 +1681,48 @@
     function renderAvatarGrid(t) {
       const grid = document.getElementById('legendGrid');
       grid.innerHTML = '';
-
       t.avatars.forEach(av => {
         const locked = level < av.req;
         const equipped = equippedAvId === av.id;
         const hasImage = av.img && av.img.trim() !== '';
-
         const card = document.createElement('div');
         card.id = av.id;
-        card.className = [
-          'av-card',
-          RAR_BG[av.tier] || 'rar-starter',
-          locked ? 'av-locked' : '',
-          equipped ? 'av-equipped' : '',
-        ].filter(Boolean).join(' ');
-
-        // visual element: image or emoji
+        card.className = ['av-card', RAR_BG[av.tier] || 'rar-starter', locked ? 'av-locked' : '', equipped ? 'av-equipped' : ''].filter(Boolean).join(' ');
         let avatarVisual = '';
         if (hasImage && !locked) {
           avatarVisual = `<img src="${av.img}" alt="${av.name}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'av-emoji\\'>${av.e}</span>';">`;
         } else {
           avatarVisual = `<span class="av-emoji">${av.e}</span>`;
         }
-
-        card.innerHTML = `
-          <div style="text-align: center;">${avatarVisual}</div>
-          <div class="av-name">${av.name}</div>
-          <div class="av-fact">${av.fact}</div>
-          <span class="rar-tag ${RAR_TAG[av.tier]}">${RAR_LBL[av.tier]}</span>
-          ${locked ? `<div class="lock-overlay">
-            <span class="lo-lock">🔒</span>
-            <span class="lo-lv">Reach Level ${av.req}</span>
-            <span class="lo-hint">Score higher to unlock ${av.name}!</span>
-          </div>` : ''}
-        `;
-
-        if (!locked) {
-          card.addEventListener('click', () => equipAvatar(av));
-        }
+        card.innerHTML = `<div style="text-align: center;">${avatarVisual}</div><div class="av-name">${av.name}</div><div class="av-fact">${av.fact}</div><span class="rar-tag ${RAR_TAG[av.tier]}">${RAR_LBL[av.tier]}</span>${locked ? `<div class="lock-overlay"><span class="lo-lock">🔒</span><span class="lo-lv">Reach Level ${av.req}</span><span class="lo-hint">Score higher to unlock ${av.name}!</span></div>` : ''}`;
+        if (!locked) card.addEventListener('click', () => equipAvatar(av));
         grid.appendChild(card);
       });
     }
 
-    /* ══════════════════════════════════════════
-       EQUIP AVATAR (supports image)
-    ══════════════════════════════════════════ */
     function equipAvatar(avatarObj) {
-      // remove equipped class from previous
       if (equippedAvId) {
         const prev = document.getElementById(equippedAvId);
         if (prev) prev.classList.remove('av-equipped');
       }
-
       const circle = document.getElementById('avatarCircle');
-      circle.innerHTML = '';   // clear previous content (emoji or img)
-
+      circle.innerHTML = '';
       if (avatarObj.img && avatarObj.img.trim() !== '') {
         const img = document.createElement('img');
         img.src = avatarObj.img;
         img.alt = avatarObj.name;
-        img.onerror = () => {
-          // fallback to emoji if image fails to load
-          circle.innerHTML = '';
-          circle.textContent = avatarObj.e;
-          circle.className = 'av-circle ' + equippedRing;
-        };
+        img.onerror = () => { circle.innerHTML = ''; circle.textContent = avatarObj.e; circle.className = 'av-circle ' + equippedRing; };
         circle.appendChild(img);
       } else {
         circle.textContent = avatarObj.e;
       }
-
-      // reapply ring class
       circle.className = 'av-circle ' + equippedRing;
-
-      // mark card as equipped
       const card = document.getElementById(avatarObj.id);
       if (card) card.classList.add('av-equipped');
       equippedAvId = avatarObj.id;
-
       toast(`✅ ${avatarObj.name} equipped as your avatar!`);
     }
 
-    /* ══════════════════════════════════════════
-       ROADMAP
-    ══════════════════════════════════════════ */
     function renderRoadmap(t) {
       const row = document.getElementById('roadmapRow');
       row.innerHTML = '';
@@ -1672,42 +1730,24 @@
         const done = !node.current && level >= node.lv;
         const div = document.createElement('div');
         div.className = 'road-node' + (node.current ? ' rn-current' : done ? ' rn-done' : '');
-        div.innerHTML = `
-      <div class="road-dot">${node.current ? '📍' : done ? '✅' : node.icon}</div>
-      <div class="road-lv">Lv. ${node.lv}</div>
-      <div class="road-name">${node.name}</div>
-    `;
+        div.innerHTML = `<div class="road-dot">${node.current ? '📍' : done ? '✅' : node.icon}</div><div class="road-lv">Lv. ${node.lv}</div><div class="road-name">${node.name}</div>`;
         row.appendChild(div);
       });
     }
 
-    /* ══════════════════════════════════════════
-       SHOP
-    ══════════════════════════════════════════ */
     function renderShop() {
       const grid = document.getElementById('shopGrid');
       grid.innerHTML = '';
       SHOP_DATA.forEach(item => {
         const isOwned = owned.frames.includes(item.id) || owned.pets.includes(item.emoji);
         const isEq = item.type === 'frame' && equippedRing === item.ring;
-
         const card = document.createElement('div');
         card.id = 'shop-' + item.id;
         card.className = 'shop-card' + (isEq ? ' sc-eq' : isOwned ? ' sc-own' : '');
-
-        const priceHtml = item.free
-          ? `<span class="sc-price free">FREE ✓</span>`
-          : `<span class="sc-price">🪙 ${item.price}</span>`;
-
+        const priceHtml = item.free ? `<span class="sc-price free">FREE ✓</span>` : `<span class="sc-price">🪙 ${item.price}</span>`;
         const btnTxt = isEq ? 'Equipped ✓' : isOwned ? 'Equip' : 'Unlock';
         const btnCls = isEq ? 'sc-btn eq-btn' : 'sc-btn';
-
-        card.innerHTML = `
-      <span class="sc-ico">${item.emoji}</span>
-      <div class="sc-name">${item.name}</div>
-      ${priceHtml}
-      <button class="${btnCls}" onclick="handleShop('${item.id}')">${btnTxt}</button>
-    `;
+        card.innerHTML = `<span class="sc-ico">${item.emoji}</span><div class="sc-name">${item.name}</div>${priceHtml}<button class="${btnCls}" onclick="handleShop('${item.id}')">${btnTxt}</button>`;
         grid.appendChild(card);
       });
     }
@@ -1716,7 +1756,6 @@
       const item = SHOP_DATA.find(i => i.id === itemId);
       if (!item) return;
       const isOwned = owned.frames.includes(item.id) || owned.pets.includes(item.emoji);
-
       if (!isOwned) {
         if (coins < item.price) { toast('❌ Not enough coins! Ace exams to earn more 💪'); return; }
         coins -= item.price;
@@ -1725,14 +1764,10 @@
         syncCoins();
         showPopup(item.emoji, item.name + ' Unlocked! 🎉', `You spent ${item.price} coins. Looking legendary!`);
       }
-
       if (item.type === 'frame' && item.ring) {
         equippedRing = item.ring;
         const circle = document.getElementById('avatarCircle');
-        // preserve current content (image or emoji) but update ring class
-        const currentContent = circle.innerHTML;
         circle.className = 'av-circle ' + item.ring;
-        // reattach content if it was removed? no, ring is just class, content stays.
         toast('✨ Frame equipped!');
       } else if (item.type === 'pet') {
         document.getElementById('compEmoji').textContent = item.emoji;
@@ -1742,33 +1777,11 @@
       renderShop();
     }
 
-    /* ══════════════════════════════════════════
-       UTILS
-    ══════════════════════════════════════════ */
-    function syncCoins() {
-      document.getElementById('coinDisplay').textContent = coins.toLocaleString();
-      document.getElementById('sCoins').textContent = coins.toLocaleString();
-    }
-
-    let toastTimer;
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-    }
-
-    function showPopup(emoji, title, sub) {
-      document.getElementById('popEmoji').textContent = emoji;
-      document.getElementById('popTitle').textContent = title;
-      document.getElementById('popSub').textContent = sub;
-      document.getElementById('unlockPop').style.display = 'flex';
-    }
-
-    function closePopup() {
-      document.getElementById('unlockPop').style.display = 'none';
-    }
+    // Attach certificate button event
+    document.addEventListener('DOMContentLoaded', () => {
+      const certBtn = document.getElementById('certificateBtn');
+      if (certBtn) certBtn.onclick = generateCertificate;
+    });
   </script>
 </body>
 
